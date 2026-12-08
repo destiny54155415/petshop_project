@@ -1,0 +1,83 @@
+html,
+body,
+#__next {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f4f4f4;
+  color: #222;
+}
+
+.common-header {
+  background: #0d6efd;
+  color: #fff;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 500;
+  padding: 22px 16px;
+}
+
+.common-nav {
+  background: #212529;
+}
+
+.common-nav .nav-link {
+  color: #fff;
+  padding: 8px 14px;
+}
+
+.page-body {
+  min-height: calc(100vh - 180px);
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px 64px;
+}
+
+.content-card {
+  width: min(720px, 100%);
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 28px 24px 32px;
+}
+
+.login-card {
+  width: min(420px, 100%);
+}
+
+.page-title {
+  text-align: center;
+  font-size: 22px;
+  margin: 0 0 22px;
+}
+
+.user-table th,
+.user-table td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.user-table thead th {
+  background: #f8f9fa;
+  font-weight: 600;
+}
+
+.action-cell {
+  white-space: nowrap;
+}
+
+.action-cell .btn + .btn {
+  margin-left: 6px;
+}
+
+.logout-btn {
+  margin-top: 8px;
+}
+
+.common-footer {
+  background: #111;
+  color: #fff;
+  text-align: center;
+  padding: 18px 12px;
+}
