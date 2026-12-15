@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>영화 등록</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="icon" th:href="@{/images/mlogo.png}">
+    <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
+    <script th:inline="javascript">
+        $(function () {
+            let msg = [[${msg}]];
+            if (msg != null) {
+                alert(msg);
+            }
+        });
+    </script>
+</head>
+<body>
+<div class="wrap">
+    <th:block th:insert="~{fragments::header('영화정보 사이트')}"></th:block>
+    <div class="content">
+        <h2 class="form-header">영화 등록</h2>
+        <form th:action="@{/writeProc}" method="post" enctype="multipart/form-data">
+            <input class="write-input" type="text" name="m_name" placeholder="제목" required>
+            <input class="write-input" type="text" name="m_director" placeholder="감독">
+            <input class="write-input" type="text" name="m_actor" placeholder="주연">
+            <input class="write-input" type="text" name="m_nation" placeholder="국가">
+            <input class="write-input" type="text" name="m_genre" placeholder="장르">
+            <input class="write-input" type="text" name="m_open" placeholder="개봉일">
+            <textarea class="write-input ta" name="m_synopsis" rows="8" placeholder="시놉시스"></textarea>
+            <div class="filebox">
+                <input class="upload-name" placeholder="포스터" readonly>
+                <label for="file">파일찾기</label>
+                <input type="file" id="file" name="files" accept="image/*">
+            </div>
+            <div class="btn-area">
+                <button class="btn-write" type="submit">등록</button>
+                <button class="btn-sub" type="button" onclick="location.href='/'">취소</button>
+            </div>
+        </form>
+    </div>
+    <th:block th:insert="~{fragments::footer}"></th:block>
+</div>
+<script>
+    $("#file").on("change", function () {
+        let name = "";
+        if (this.files && this.files.length > 0) {
+            name = this.files[0].name;
+        }
+        $(".upload-name").val(name);
+    });
+</script>
+</body>
+</html>
