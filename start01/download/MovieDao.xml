@@ -29,7 +29,5 @@
 		    m_synopsis=#{m_synopsis},p_sysname=#{p_sysname}
 		WHERE m_code=#{m_code}
 	</update>
-	<delete id="movieDelete">
-		DELETE FROM movietbl WHERE m_code=#{m_code}
-	</delete>
+	<!-- delete 추가 -->
 </mapper>
