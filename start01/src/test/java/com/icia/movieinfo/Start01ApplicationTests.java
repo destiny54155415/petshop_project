@@ -7,7 +7,12 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -24,6 +29,10 @@ class Start01ApplicationTests {
     @Test
     void listShowsSeededMovies() throws Exception {
         mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("국제시장")))
+                .andExpect(content().string(containsString("명량")));
+        mockMvc.perform(get("/").param("pageNum", "2"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("기생충")))
                 .andExpect(content().string(containsString("올드보이")));
@@ -50,15 +59,21 @@ class Start01ApplicationTests {
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/?pageNum=1"));
 
-        mockMvc.perform(get("/"))
+        String html = mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("테스트영화")));
+                .andExpect(content().string(containsString("테스트영화")))
+                .andReturn()
+                .getResponse()
+                .getContentAsString();
 
-        mockMvc.perform(get("/delete").param("m_code", "3"))
+        Matcher matcher = Pattern.compile("m_code=(\\d+)\">테스트영화").matcher(html);
+        assertTrue(matcher.find());
+
+        mockMvc.perform(get("/delete").param("m_code", matcher.group(1)))
                 .andExpect(status().is3xxRedirection());
 
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(org.hamcrest.Matchers.not(containsString("테스트영화"))));
+                .andExpect(content().string(not(containsString("테스트영화"))));
     }
 }
