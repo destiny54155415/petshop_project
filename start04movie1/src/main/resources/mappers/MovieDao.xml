@@ -28,14 +28,14 @@
 		INSERT INTO movietbl
 		VALUES (seq_movie.NEXTVAL, #{m_name}, #{m_director}, #{m_nation},
 			#{m_genre}, #{m_actor}, #{m_open},
-			#{m_synopsis}, #{p_sysname})
+			#{m_synopsis, jdbcType=VARCHAR}, #{p_sysname, jdbcType=VARCHAR})
 	</insert>
 
 	<update id="movieUpdate" parameterType="MovieDto">
 		UPDATE movietbl
 		SET m_name = #{m_name}, m_director = #{m_director}, m_nation = #{m_nation},
 		    m_genre = #{m_genre}, m_actor = #{m_actor}, m_open = #{m_open},
-		    m_synopsis = #{m_synopsis}, p_sysname = #{p_sysname}
+		    m_synopsis = #{m_synopsis, jdbcType=VARCHAR}, p_sysname = #{p_sysname, jdbcType=VARCHAR}
 		WHERE m_code = #{m_code}
 	</update>
 

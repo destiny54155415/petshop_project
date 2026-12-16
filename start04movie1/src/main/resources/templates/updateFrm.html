@@ -21,7 +21,8 @@
     <th:block th:insert="~{fragments::header('영화정보 사이트')}"></th:block>
     <div class="content">
         <h2 class="form-header">영화 수정</h2>
-        <form th:action="@{/updateProc}" method="post" enctype="multipart/form-data">
+        <p th:if="${movie == null}">영화를 찾을 수 없습니다.</p>
+        <form th:if="${movie != null}" th:action="@{/updateProc}" method="post" enctype="multipart/form-data">
             <input type="hidden" name="m_code" th:value="${movie.m_code}">
             <input type="hidden" name="p_sysname" th:value="${movie.p_sysname}">
             <input class="write-input" type="text" name="m_name" th:value="${movie.m_name}" placeholder="제목" required>
