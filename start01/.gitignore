@@ -1,0 +1,14 @@
+HELP.md
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+.idea/
+*.iml
+out/
+.vscode/
+upload/
+*.log
+.env
+.env.*
+!.env.example
+application-local.properties

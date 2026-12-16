@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>영화 수정</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="icon" th:href="@{/images/mlogo.png}">
+    <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
+    <script th:inline="javascript">
+        $(function () {
+            let msg = [[${msg}]];
+            if (msg != null) {
+                alert(msg);
+            }
+        });
+    </script>
+</head>
+<body>
+<div class="wrap">
+    <th:block th:insert="~{fragments::header('영화정보 사이트')}"></th:block>
+    <div class="content">
+        <h2 class="form-header">영화 수정</h2>
+        <form th:action="@{/updateProc}" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="m_code" th:value="${movie.m_code}">
+            <input type="hidden" name="p_sysname" th:value="${movie.p_sysname}">
+            <input class="write-input" type="text" name="m_name" th:value="${movie.m_name}" placeholder="제목" required>
+            <input class="write-input" type="text" name="m_director" th:value="${movie.m_director}" placeholder="감독">
+            <input class="write-input" type="text" name="m_actor" th:value="${movie.m_actor}" placeholder="주연">
+            <input class="write-input" type="text" name="m_nation" th:value="${movie.m_nation}" placeholder="국가">
+            <input class="write-input" type="text" name="m_genre" th:value="${movie.m_genre}" placeholder="장르">
+            <input class="write-input" type="text" name="m_open" th:value="${movie.m_open}" placeholder="개봉일">
+            <textarea class="write-input ta" name="m_synopsis" rows="8" th:text="${movie.m_synopsis}" placeholder="시놉시스"></textarea>
+            <div class="filebox">
+                <input class="upload-name" placeholder="포스터를 바꾸려면 파일을 선택하세요" readonly>
+                <label for="file">파일찾기</label>
+                <input type="file" id="file" name="files" accept="image/*">
+            </div>
+            <div class="btn-area">
+                <button class="btn-write" type="submit">수정</button>
+                <button class="btn-sub" type="button" th:onclick="|location.href='@{/detail(m_code=${movie.m_code})}'|">취소</button>
+            </div>
+        </form>
+    </div>
+    <th:block th:insert="~{fragments::footer}"></th:block>
+</div>
+<script>
+    $("#file").on("change", function () {
+        let name = "";
+        if (this.files && this.files.length > 0) {
+            name = this.files[0].name;
+        }
+        $(".upload-name").val(name);
+    });
+</script>
+</body>
+</html>

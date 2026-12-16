@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>상세보기</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="icon" th:href="@{/images/mlogo.png}">
+    <script src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
+    <script th:inline="javascript">
+        $(function () {
+            let msg = [[${msg}]];
+            if (msg != null) {
+                alert(msg);
+            }
+        });
+    </script>
+</head>
+<body>
+<div class="wrap">
+    <th:block th:insert="~{fragments::header('영화정보 사이트')}"></th:block>
+    <div class="content">
+        <h2 class="form-header">상세 보기</h2>
+        <p th:if="${movie == null}">영화를 찾을 수 없습니다.</p>
+        <div th:if="${movie != null}">
+        <div class="detail">
+            <div class="detail-sub">
+                <div class="detail-title">포스터</div>
+                <div class="detail-content">
+                    <img class="poster"
+                         th:src="${movie.p_sysname == null} ? @{/images/no_image.jpg} : @{/upload/{name}(name=${movie.p_sysname})}"
+                         alt="포스터">
+                </div>
+            </div>
+        </div>
+        <div class="detail">
+            <div class="detail-sub">
+                <div class="detail-title">제목</div>
+                <div class="detail-content" th:text="${movie.m_name}"></div>
+            </div>
+            <div class="detail-sub">
+                <div class="detail-title">감독</div>
+                <div class="detail-content" th:text="${movie.m_director}"></div>
+            </div>
+            <div class="detail-sub">
+                <div class="detail-title">주연</div>
+                <div class="detail-content" th:text="${movie.m_actor}"></div>
+            </div>
+            <div class="detail-sub">
+                <div class="detail-title">국가</div>
+                <div class="detail-content" th:text="${movie.m_nation}"></div>
+            </div>
+            <div class="detail-sub">
+                <div class="detail-title">장르</div>
+                <div class="detail-content" th:text="${movie.m_genre}"></div>
+            </div>
+            <div class="detail-sub">
+                <div class="detail-title">개봉일</div>
+                <div class="detail-content" th:text="${movie.m_open}"></div>
+            </div>
+        </div>
+        <div class="detail">
+            <div class="detail-sub">
+                <div class="synopsis-title">시놉시스</div>
+                <div class="synopsis-content" th:text="${movie.m_synopsis}"></div>
+            </div>
+        </div>
+        <div class="btn-area">
+            <button class="btn-write" id="upbtn" type="button">U</button>
+            <button class="btn-write" id="delbtn" type="button">D</button>
+            <button class="btn-sub" id="backbtn" type="button">B</button>
+        </div>
+        </div>
+    </div>
+    <th:block th:insert="~{fragments::footer}"></th:block>
+</div>
+<script th:inline="javascript">
+    $("#backbtn").click(function () {
+        let pn = [[${session.pageNum}]];
+        if (pn != null) {
+            location.href = "/?pageNum=" + pn;
+        } else {
+            location.href = "/?pageNum=1";
+        }
+    });
+
+    $("#upbtn").click(function () {
+        location.href = "updateFrm?m_code=" + [[${movie != null ? movie.m_code : ''}]];
+    });
+
+    $("#delbtn").click(function () {
+        if (confirm("삭제할까요?")) {
+            location.href = "delete?m_code=" + [[${movie != null ? movie.m_code : ''}]];
+        }
+    });
+</script>
+</body>
+</html>
